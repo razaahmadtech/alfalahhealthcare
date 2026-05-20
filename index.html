@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Alfalah Health Care Hospital Jagam | Complete Care</title>
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts + Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Light Mode (default) */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --card-bg: #ffffff;
+      --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      --navbar-bg: rgba(255, 255, 255, 0.92);
+      --border-light: #e2e8f0;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --footer-bg: #f1f5f9;
+      --input-placeholder: #6c757d;
+      --glow: rgba(13, 148, 136, 0.2);
+    }
+
+    body.dark {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --card-bg: #1e293b;
+      --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+      --navbar-bg: rgba(15, 23, 42, 0.94);
+      --border-light: #334155;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --footer-bg: #0f172a;
+      --input-placeholder: #e2e8f0;
+      --glow: rgba(45, 212, 191, 0.25);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .form-control::placeholder {
+      color: var(--input-placeholder);
+      opacity: 0.8;
+    }
+    
+    .form-control {
+      background-color: var(--bg-primary);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+    }
+    
+    .form-control:focus {
+      background-color: var(--bg-primary);
+      border-color: var(--accent);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 0.25rem var(--glow);
+      transform: scale(1.01);
+    }
+
+    /* Navbar enhanced glass */
+    .navbar {
+      background: var(--navbar-bg) !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--accent) !important;
+      letter-spacing: -0.3px;
+      transition: transform 0.2s;
+    }
+    .navbar-brand:hover {
+      transform: scale(1.02);
+    }
+    .nav-link {
+      color: var(--text-primary) !important;
+      font-weight: 600;
+      margin: 0 0.2rem;
+      transition: 0.2s;
+      position: relative;
+    }
+    .nav-link:hover {
+      color: var(--accent) !important;
+      transform: translateY(-2px);
+    }
+    .btn-mode {
+      background: var(--bg-secondary);
+      border: none;
+      color: var(--text-primary);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-weight: 600;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .btn-mode:hover {
+      transform: scale(0.97);
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      padding: 100px 0 70px;
+    }
+    .hero h1 {
+      font-weight: 800;
+      font-size: 3.2rem;
+      background: linear-gradient(135deg, var(--accent), #2c7da0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: fadeSlideUp 0.8s ease-out;
+    }
+    .btn-soft {
+      background: var(--accent);
+      color: white;
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    }
+    .btn-soft:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 20px -8px rgba(0,0,0,0.2);
+      color: white;
+    }
+    .btn-outline-accent {
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      border-radius: 40px;
+      padding: 8px 24px;
+      background: transparent;
+      transition: 0.25s;
+    }
+    .btn-outline-accent:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px var(--glow);
+    }
+
+    /* Card / Doctor enhancements */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.4s;
+      overflow: hidden;
+      height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 30px 45px -18px rgba(0,0,0,0.25);
+    }
+    .doctor-img {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 24px auto 16px;
+      border: 4px solid var(--accent);
+      transition: transform 0.3s ease, border-color 0.2s;
+    }
+    .card:hover .doctor-img {
+      transform: scale(1.05);
+      border-color: var(--accent-hover);
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-weight: 800;
+      margin-bottom: 3rem;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      bottom: -12px;
+      left: 20%;
+      background: var(--accent);
+      border-radius: 5px;
+      animation: expandWidth 0.5s ease-out;
+    }
+    @keyframes expandWidth {
+      0% { width: 0%; left: 50%; }
+      100% { width: 60%; left: 20%; }
+    }
+
+    /* Lab External Banner */
+    .lab-external-banner {
+      background: linear-gradient(120deg, var(--accent) 0%, #115e59 100%);
+      border-radius: 40px;
+      transition: all 0.4s ease;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.2);
+    }
+    .lab-external-banner:hover {
+      transform: scale(1.01) translateY(-5px);
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.25);
+    }
+    .head-message {
+      background: var(--bg-secondary);
+      border-radius: 40px;
+      padding: 2rem;
+      border-left: 6px solid var(--accent);
+      transition: all 0.3s;
+    }
+    .head-message:hover {
+      transform: translateX(6px);
+      box-shadow: var(--card-shadow);
+    }
+    .head-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      transition: 0.3s;
+    }
+    .head-img:hover {
+      transform: rotate(2deg) scale(1.02);
+    }
+
+    footer {
+      background-color: var(--footer-bg);
+      border-top: 1px solid var(--border-light);
+    }
+    .social-icon {
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      color: var(--text-secondary);
+      transition: 0.25s;
+      display: inline-block;
+    }
+    .social-icon:hover {
+      color: var(--accent);
+      transform: translateY(-4px) scale(1.1);
+    }
+    .location-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+    }
+    .location-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow);
+    }
+    .it-head-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      transition: all 0.35s ease;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+    .it-head-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--card-shadow);
+    }
+    .it-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      transition: transform 0.3s;
+    }
+    .it-img:hover {
+      transform: scale(1.05);
+    }
+    .text-accent {
+      color: var(--accent) !important;
+    }
+    
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .fade-up {
+      animation: fadeSlideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+    .stat-badge {
+      background-color: rgba(13, 148, 136, 0.15);
+      color: var(--accent);
+      border-radius: 60px;
+      padding: 6px 14px;
+      backdrop-filter: blur(2px);
+    }
+    /* Pulse removed since we removed the button, but keep definition if needed elsewhere */
+    .btn-whatsapp-direct {
+      background: #25D366;
+      border: none;
+      color: white;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-whatsapp-direct:hover {
+      background: #20b859;
+      transform: scale(1.02);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-hospital-user me-2"></i>Alfalah Health
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#message">Director's Message</a></li>
+        <li class="nav-item"><a class="nav-link" href="#doctors">Doctors & Faculty</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lab-section">Lab Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn-mode" id="darkmodeToggle"><i class="fas fa-moon"></i> Dark/Light</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 fade-up" style="animation-delay: 0.1s;">
+        <span class="badge bg-teal text-dark mb-3" style="background: var(--accent); color: white;">Trusted Care Since 1990</span>
+        <h1>Alfalah Health Care Hospital Jagam</h1>
+        <p class="lead my-4 text-secondary">Advanced medical facilities, compassionate doctors, and modern healthcare all under one roof. Your health is our mission.</p>
+        <a href="#doctors" class="btn btn-soft me-3"><i class="fas fa-stethoscope"></i> Meet Experts</a>
+        <a href="#lab-section" class="btn btn-outline-accent"><i class="fas fa-flask"></i> Explore Lab</a>
+      </div>
+      <div class="col-lg-6 text-center fade-up" style="animation-delay: 0.2s;">
+        <img src="pic.jpg" alt="Hospital Illustration" class="img-fluid rounded-4 shadow-lg" style="max-width: 100%; border-radius: 2rem;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DIRECTOR MESSAGE ========== -->
+<section id="message" class="py-5">
+  <div class="container py-4">
+    <div class="text-center mb-4">
+      <h2 class="section-title">A Word From Our Director</h2>
+      <p class="text-secondary">Visionary leadership driving healthcare excellence in Jagam</p>
+    </div>
+    <div class="head-message shadow-sm">
+      <div class="row align-items-center g-4">
+        <div class="col-md-3 text-center">
+          <img src="dr.png" alt="Hospital Director" class="head-img">
+          <h5 class="mt-3 fw-bold">Rashid Ullah</h5>
+          <p class="text-secondary">CEO & Medical Director</p>
+          <div class="mt-2">
+            <span class="badge bg-success bg-opacity-25"><i class="fas fa-award"></i> 35+ Years Excellence</span>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <i class="fas fa-quote-left fa-2x" style="color: var(--accent); opacity: 0.5;"></i>
+          <p class="fs-5 fst-italic" style="color: var(--text-primary);">"At Alfalah Health Care Hospital Jagam, we believe every life deserves world-class care with compassion. Our dedicated team works tirelessly to bring the finest treatments, modern diagnostics, and a healing environment. From emergency to wellness, your trust is our greatest asset. Together, let's build a healthier Jagam."</p>
+          <div class="d-flex align-items-center mt-3 flex-wrap">
+            <span class="badge rounded-pill me-3" style="background: var(--accent);">Serving with heart</span>
+            <span class="text-secondary"><i class="far fa-calendar-alt"></i> Established 1990 | 1 Million+ Patients Served</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DOCTORS SECTION ========== -->
+<section id="doctors" class="py-5" style="background: var(--bg-secondary);">
+  <div class="container py-5">
+    <div class="text-center">
+      <h2 class="section-title">Our Expert Doctors & Faculty</h2>
+      <p class="text-secondary mb-5">Highly qualified & experienced medical professionals dedicated to your well-being</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="Uncle.png" class="doctor-img" alt="Dr. Zia Ullah"><div class="card-body"><h5 class="card-title fw-bold">Dr. Zia Ullah</h5><p class="text-accent">Medical Officer</p><p class="card-text text-secondary">MBBS | RMP (Pak) 5+ years experience</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Sunday 9am-9pm</small></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="junaid.png" class="doctor-img" alt="Dr. Junaid"><div class="card-body"><h5 class="card-title fw-bold">Dr. Junaid</h5><p class="text-accent">Medical Officer</p><p class="card-text text-secondary">MBBS | RMP(Pak) | SMLE (KSA) | 6+ years</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Sunday 9am-9pm</small></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="papa.png" class="doctor-img" alt="Dr. Rehan Ullah"><div class="card-body"><h5 class="card-title fw-bold">Dr. Rehan Ullah</h5><p class="text-accent">General Physician</p><p class="card-text text-secondary">MD | 20+ years experience in general medicine.</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Sunday 9am-9pm</small></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="ijaz.png" class="doctor-img" alt="Dr. Ijaz Ul Haq"><div class="card-body"><h5 class="card-title fw-bold">Dr. Ijaz Ul Haq</h5><p class="text-accent">Neurology Physician</p><p class="card-text text-secondary">MBBS | RMP(Pak) | 6+ years experience.</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Fri 3pm-7pm</small></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="Fawad.png" class="doctor-img" alt="Mr.Fawad Ullah"><div class="card-body"><h5 class="card-title fw-bold">Mr.Fawad Ullah</h5><p class="text-accent">Pathologist</p><p class="card-text text-secondary">10+ years experience</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Sun 9am-10pm</small></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="IB.png" class="doctor-img" alt="Dr. Ibad Ullah"><div class="card-body"><h5 class="card-title fw-bold">Dr. Ibad Ullah</h5><p class="text-accent">House Officer (HO)</p><p class="card-text text-secondary">MBBS</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Thu 9pm-7pm</small></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card text-center h-100"><img src="Izaz.jpeg" class="doctor-img" alt="Izaz Ullah"><div class="card-body"><h5 class="card-title fw-bold">Izaz Ullah</h5><p class="text-accent">Director of Nursing</p><p class="card-text text-secondary">BSN | Expert in planning & wellness.</p><i class="fas fa-calendar-check me-1"></i><small>Mon-Sun 9am-6pm</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LAB SECTION ========== -->
+<section id="lab-section" class="py-5">
+  <div class="container py-4">
+    <div class="text-center">
+      <h2 class="section-title">Advanced Diagnostics @ ACL Lab</h2>
+      <p class="text-secondary mb-4">State-of-the-art pathology, 50K+ tests, free home collection & WhatsApp reports</p>
+    </div>
+    <div class="lab-external-banner p-4 p-md-5 text-white rounded-4 shadow-lg">
+      <div class="row align-items-center g-4">
+        <div class="col-md-8"><h3 class="fw-bold"><i class="fas fa-microscope me-2"></i> Alfalah Clinical Lab (ACL) – Jagam</h3><p class="mb-2 fs-5">Experience accurate diagnostics with 24/7 support. Book CBC, Sugar, Typhoid & more tests via WhatsApp. Trusted by 50K+ patients.</p><div class="d-flex flex-wrap gap-3 mt-3"><span class="stat-badge bg-white text-dark"><i class="fas fa-chart-line"></i> 50,000+ Tests</span><span class="stat-badge bg-white text-dark"><i class="fab fa-whatsapp"></i> Instant Booking</span><span class="stat-badge bg-white text-dark"><i class="fas fa-truck"></i> Free Home Collection</span></div></div>
+        <div class="col-md-4 text-md-end"><a href="https://razaahmadtech.github.io/ACL.github.io/" target="_blank" class="btn btn-light btn-lg rounded-pill fw-semibold shadow-sm"><i class="fas fa-external-link-alt me-2"></i> Visit ACL Website</a><p class="small mt-3 opacity-75">Opens in new tab → Book lab tests & packages</p></div>
+      </div>
+    </div>
+    <div class="row mt-5 g-4">
+      <div class="col-md-6"><div class="location-card h-100"><i class="fas fa-flask fa-2x mb-3" style="color: var(--accent);"></i><h5><i class="fab fa-whatsapp me-2"></i> Direct Lab Contact</h5><p>WhatsApp: <strong>+92 343 9996445</strong> | Helpline: +92 343 9996445</p><p>Email: csrazaullah@gmail.com<br>ACL inside Alfalah Health Care Hospital, Main Bazar Jagam, near Habib Metro Bank, Dir Upper.</p><a href="https://razaahmadtech.github.io/ACL.github.io/" target="_blank" class="btn btn-outline-accent mt-2"><i class="fas fa-calendar-check"></i> Book a Lab Test Online</a></div></div>
+      <div class="col-md-6"><div class="location-card h-100"><i class="fas fa-clock fa-2x mb-3" style="color: var(--accent);"></i><h5>Lab Timings & Services</h5><ul class="list-unstyled"><li><i class="fas fa-check-circle text-accent"></i> 7 AM – 9 PM, All week</li><li><i class="fas fa-check-circle text-accent"></i> Free home sample pickup across Dir Upper</li><li><i class="fas fa-check-circle text-accent"></i> WhatsApp reports & instant confirmations</li><li><i class="fas fa-check-circle text-accent"></i> CBC, Sugar, Typhoid, Urine RE, Lipid Profile & more</li></ul><div class="mt-2"><span class="badge" style="background: var(--accent);">50,000+ tests served</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT SECTION: QUICK ASSISTANCE FORM - ONLY MESSAGE TEXTBOX + SEND BUTTON (REMOVED WHATSAPP BUTTON) ========== -->
+<section id="contact" class="py-5" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Left Column: Hospital Location & IT Head Profile (unchanged) -->
+      <div class="col-lg-5">
+        <div class="location-card mb-4">
+          <h3 class="mb-3"><i class="fas fa-map-marker-alt me-2" style="color: var(--accent);"></i> Hospital Location</h3>
+          <p class="mb-3">Alfalah Health Care Hospital, Jagam – Main Road, Near Bus Stand, Jagam, District Dir Upper, Pakistan.</p>
+          <iframe class="w-100 rounded-3 mb-4" height="200" style="border:0; filter: brightness(0.9);" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=JagamBazar%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+          <div class="d-flex flex-wrap gap-3"><div><i class="fas fa-phone-alt me-2 text-accent"></i> +92 343 9996445</div><div><i class="fas fa-envelope me-2 text-accent"></i> alfalahhealthcarehospitaljagam@gmail.com</div></div><hr><div><i class="fas fa-clock me-2 text-accent"></i> Emergency: 24/7 | OPD: 8 AM - 10 PM</div><div class="mt-2"><i class="fab fa-whatsapp me-2 text-accent"></i> Lab WhatsApp: +92 343 9996445</div>
+        </div>
+        <div class="it-head-card p-4 text-center">
+          <div class="d-flex flex-column align-items-center">
+            <img src="file:///D:/AHCH-New%20Website/raza.jpg" alt="IT Head Raza Ahmad" class="it-img mb-3">
+            <h4 class="fw-bold mb-1">Raza Ullah</h4>
+            <p class="text-accent mb-2"><i class="fas fa-laptop-code me-1"></i> Head of Information Technology</p>
+            <p class="text-secondary small px-2">Leading digital transformation & healthcare IT systems at Alfalah Health Care Hospital.</p>
+            <div class="d-flex justify-content-center gap-3 mt-2 flex-wrap"><a href="https://www.linkedin.com/in/raza-ullah-193274258" target="_blank" class="text-decoration-none small" style="color: var(--accent);"><i class="fab fa-linkedin"></i> LinkedIn</a><a href="https://razaahmadtech.github.io/engrraza.github.io/" target="_blank" class="text-decoration-none small" style="color: var(--accent);"><i class="fab fa-github"></i> GitHub</a><a href="mailto:alfalahhealthcarehospitaljagam@gmail.com" class="text-decoration-none small" style="color: var(--accent);"><i class="fas fa-envelope"></i> Email</a></div>
+            <div class="mt-3 d-flex flex-wrap justify-content-center gap-2"><span class="badge bg-secondary bg-opacity-25 px-3 py-2"><i class="fas fa-shield-alt"></i> Cyber Security</span><span class="badge bg-secondary bg-opacity-25 px-3 py-2"><i class="fas fa-database"></i> Data Analytics</span><span class="badge bg-secondary bg-opacity-25 px-3 py-2"><i class="fas fa-cloud"></i> Cloud Infrastructure</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column: Quick Assistance Form with ONLY message textbox and send button -->
+      <div class="col-lg-7">
+        <div class="location-card h-100">
+          <h3 class="mb-4"><i class="fas fa-headset"></i> Quick Assistance / Appointment</h3>
+          <p class="text-center mb-3"></p>
+          <form id="whatsappForm">
+            <div class="row g-3">
+              <div class="col-12">
+                <textarea rows="5" class="form-control" placeholder="Type your message here... e.g., I need to book an appointment with Dr. Zia Ullah, or lab test details, or any medical query" required id="messageText"></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-soft w-100"> Send</button>
+              </div>
+            </div>
+          </form>
+          <div class="mt-4 text-center"><span class="badge bg-success bg-opacity-25 p-2"><i class="fab fa-whatsapp"></i> For lab bookings directly <a href="https://razaahmadtech.github.io/ACL.github.io/" target="_blank" class="fw-bold" style="color: var(--accent);">Visit ACL Website →</a></span></div>
+          <hr class="my-3"><div class="text-center small text-secondary"><i class="fas fa-plug"></i> Powered by Alfalah Health IT Team | 24/7 Technical Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4"><div class="col-md-4"><h5><i class="fas fa-heartbeat" style="color: var(--accent);"></i> Alfalah Health Care</h5><p>Your health partner in Jagam. Modern facilities, ethical care.</p><div><a href="https://www.facebook.com/share/1CiUULLQWH/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a></a><a href="#" class=></i></a></div></div><div class="col-md-2"><h6>Quick Links</h6><ul class="list-unstyled"><li><a href="#home" class="text-decoration-none text-secondary">Home</a></li><li><a href="#message" class="text-decoration-none text-secondary">Director's Message</a></li><li><a href="#doctors" class="text-decoration-none text-secondary">Doctors</a></li><li><a href="#lab-section" class="text-decoration-none text-secondary">Lab Services</a></li></ul></div><div class="col-md-3"><h6>Emergency Numbers</h6><p><i class="fas fa-phone-alt"></i> +92 343 9996445</p></div><div class="col-md-3"><h6>ACL Lab (Partner)</h6><a href="https://razaahmadtech.github.io/ACL.github.io/" target="_blank" class="btn btn-sm btn-outline-accent">Book Lab Test →</a></div></div><hr><div class="text-center text-secondary">© 2025 Alfalah Health Care Hospital Jagam | Healing with Humanity</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const toggleBtn = document.getElementById('darkmodeToggle');
+  const body = document.body;
+  function setTheme(theme) {
+    if (theme === 'dark') { body.classList.add('dark'); localStorage.setItem('theme', 'dark'); toggleBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode'; } 
+    else { body.classList.remove('dark'); localStorage.setItem('theme', 'light'); toggleBtn.innerHTML = '<i class="fas fa-moon"></i> Dark/Light'; }
+  }
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') setTheme('dark');
+  else if (savedTheme === 'light') setTheme('light');
+  else { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark'); else setTheme('light'); }
+  toggleBtn.addEventListener('click', () => { if (body.classList.contains('dark')) setTheme('light'); else setTheme('dark'); });
+  
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => { 
+    anchor.addEventListener('click', function(e) { 
+      const href = this.getAttribute('href'); 
+      if (href === "#" || href === "") return; 
+      const target = document.querySelector(href); 
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } 
+    }); 
+  });
+  
+  // Quick assistance form with only message textbox - sends directly to WhatsApp number +923439996445
+  const whatsappForm = document.getElementById('whatsappForm');
+  if(whatsappForm){
+    whatsappForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const messageInput = document.getElementById('messageText');
+      let userMessage = messageInput.value.trim();
+      if(userMessage === ""){
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-warning mt-3';
+        alertDiv.innerHTML = '⚠️ Please type your message before sending.';
+        whatsappForm.appendChild(alertDiv);
+        setTimeout(() => alertDiv.remove(), 3000);
+        return;
+      }
+      const encodedMessage = encodeURIComponent(userMessage);
+      const whatsappURL = `https://wa.me/923439996445?text=${encodedMessage}`;
+      window.open(whatsappURL, '_blank');
+      const successMsg = document.createElement('div');
+      successMsg.className = 'alert alert-success mt-3';
+      successMsg.innerHTML = '✅ Redirecting to WhatsApp! Your message has been prepared. Click "Send" on WhatsApp to complete.';
+      whatsappForm.appendChild(successMsg);
+      setTimeout(() => successMsg.remove(), 4000);
+      messageInput.value = '';
+    });
+  }
+  
+  // Intersection Observer for animations
+  const observerElements = document.querySelectorAll('.card, .head-message, .location-card, .lab-external-banner, .it-head-card, .hero .fade-up');
+  const obs = new IntersectionObserver((entries) => { 
+    entries.forEach(entry => { 
+      if(entry.isIntersecting){ 
+        entry.target.style.opacity = '1'; 
+        entry.target.style.transform = 'translateY(0)'; 
+      } 
+    }); 
+  }, { threshold: 0.1 });
+  observerElements.forEach(el => { 
+    if(!el.classList.contains('fade-up')){ 
+      el.style.opacity = '0'; 
+      el.style.transform = 'translateY(20px)'; 
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s'; 
+      obs.observe(el); 
+    } else { 
+      el.style.opacity = '0'; 
+      el.style.transform = 'translateY(20px)'; 
+      obs.observe(el); 
+    } 
+  });
+</script>
+</body>
+</html>
